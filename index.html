@@ -1,1 +1,110 @@
-# My-web
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>ousama bn laden game</title>
+  <style>
+    body {
+      direction: rtl;
+      background-color: #1a1a1a;
+      text-align: center;
+      color: white;
+      font-family: Arial, sans-serif;
+      padding-top: 50px;
+    }
+    h1 {
+      color: white;
+      font-size: 32px;
+    }
+    p {
+      color: #ccc;
+    }
+    #prank-container {
+      padding: 20px;
+    }
+    #status {
+      color: red;
+      font-family: monospace;
+    }
+    #progress-bar {
+      width: 1%;
+      height: 30px;
+      background-color: #f44336;
+      text-align: center;
+      line-height: 30px;
+      color: white;
+      transition: width 0.4s;
+    }
+    #log {
+      background: black;
+      color: #0f0;
+      padding: 15px;
+      font-family: 'Courier New', monospace;
+      text-align: left;
+      direction: ltr;
+      width: 80%;
+      margin: 20px auto;
+      height: 150px;
+      overflow-y: hidden;
+      border: 2px solid #555;
+    }
+    #progress-container {
+      width: 80%;
+      background-color: #ddd;
+      border-radius: 10px;
+      margin: 20px auto;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <h1>لعبة اسامة بن لادن</h1>
+  
+  <div id="prank-container">
+    <h2 id="status">جاري فحص ملفات النظام...</h2>
+    
+    <div id="progress-container">
+      <div id="progress-bar">1%</div>
+    </div>
+
+    <div id="log">
+      > Accessing System Files...<br>
+      > Checking C:/Users/Admin...<br>
+    </div>
+  </div>
+
+  <script>
+    let width = 1;
+    let bar = document.getElementById("progress-bar");
+    let statusText = document.getElementById("status");
+    let log = document.getElementById("log");
+
+    const messages = [
+      "> Bypassing Firewall...",
+      "> Accessing Browser History...",
+      "> Extracting Saved Passwords...",
+      "> Copying WhatsApp Databases...",
+      "> FORMATTING SYSTEM DRIVE C:/"
+    ];
+
+    let i = 0;
+    let interval = setInterval(function() {
+      if (width >= 100) {
+        clearInterval(interval);
+        statusText.innerHTML = "تم اختراق الجهاز بنجاح! 😈";
+        alert("تم مسح بياناتك بنجاح.. تعيش وتأكل غيرها!");
+      } else {
+        width += Math.floor(Math.random() * 5) + 2;
+        if (width > 100) width = 100;
+        bar.style.width = width + "%";
+        bar.innerHTML = width + "%";
+        
+        if (width % 20 === 0 && i < messages.length) {
+          log.innerHTML += messages[i] + "<br>";
+          i++;
+        }
+      }
+    }, 500);
+  </script>
+</body>
+</html>
